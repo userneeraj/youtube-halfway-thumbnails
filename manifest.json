@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Halfway Thumbnails",
+  "version": "1.0.0",
+  "description": "Replaces user-uploaded YouTube thumbnails with actual video frames from halfway through the video, with an instant toggle between both.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://youtu.be/*",
+    "https://*.ytimg.com/*",
+    "http://localhost:8788/*",
+    "http://127.0.0.1:8788/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "YouTube Halfway Thumbnails (Alt+H)",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-thumbnails": {
+      "suggested_key": {
+        "default": "Alt+H",
+        "mac": "Alt+H"
+      },
+      "description": "Toggle between Halfway Frame and Original Uploaded Thumbnails"
+    },
+    "cycle-frame-index": {
+      "suggested_key": {
+        "default": "Alt+Shift+H",
+        "mac": "Alt+Shift+H"
+      },
+      "description": "Cycle video frame position (25% / 50% Halfway / 75%)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "http://localhost:8788/*",
+        "http://127.0.0.1:8788/*"
+      ],
+      "js": [
+        "src/content/thumbnail-swapper.js"
+      ],
+      "css": [
+        "src/content/styles.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

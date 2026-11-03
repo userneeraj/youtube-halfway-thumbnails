@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Halfway Thumbnails</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="popup__header">
+      <div class="popup__brand">
+        <div class="popup__logo" aria-hidden="true">
+          <span class="popup__logo-play">▶</span>
+          <span class="popup__logo-mark">50%</span>
+        </div>
+        <div>
+          <h1 class="popup__title">Halfway Thumbnails</h1>
+          <p class="popup__subtitle">De-clickbait YouTube feeds</p>
+        </div>
+      </div>
+      <span class="popup__badge" id="status-badge">ACTIVE</span>
+    </header>
+
+    <!-- Primary Toggle Switch between Halfway Frame & User-Uploaded Thumbnail -->
+    <section class="card card--primary">
+      <div class="mode-switch">
+        <div>
+          <div class="mode-switch__title" id="mode-title">Halfway Video Frame</div>
+          <div class="mode-switch__desc" id="mode-desc">Showing actual frame from the middle of the video</div>
+        </div>
+        <label class="switch" aria-label="Toggle between halfway video frame and original user-uploaded thumbnail">
+          <input type="checkbox" id="toggle-enabled" checked />
+          <span class="switch__slider"></span>
+        </label>
+      </div>
+
+      <div class="dual-pill" role="group" aria-label="Thumbnail source selector">
+        <button type="button" class="dual-pill__btn" id="btn-mode-original">
+          Uploaded (Original)
+        </button>
+        <button type="button" class="dual-pill__btn is-selected" id="btn-mode-halfway">
+          Video Frame (<span id="pill-pct">50%</span>)
+        </button>
+      </div>
+    </section>
+
+    <!-- Video Frame Position Selector (25% / 50% Halfway / 75%) -->
+    <section class="card" id="frame-section">
+      <div class="card__header">
+        <span class="card__label">Video Timestamp Position</span>
+        <span class="card__hint">Alt+Shift+H</span>
+      </div>
+      <div class="frame-grid" role="radiogroup" aria-label="Video frame position">
+        <button type="button" class="frame-option" data-frame="1">
+          <span class="frame-option__pct">25%</span>
+          <span class="frame-option__sub">Early (`hq1`)</span>
+        </button>
+        <button type="button" class="frame-option is-active" data-frame="2">
+          <span class="frame-option__pct">50%</span>
+          <span class="frame-option__sub">Halfway (`hq2`)</span>
+        </button>
+        <button type="button" class="frame-option" data-frame="3">
+          <span class="frame-option__pct">75%</span>
+          <span class="frame-option__sub">Late (`hq3`)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- UI Controls -->
+    <section class="card">
+      <div class="card__header">
+        <span class="card__label">On-Page Controls</span>
+      </div>
+      <label class="check-row">
+        <span>Floating toggle pill on YouTube</span>
+        <input type="checkbox" id="toggle-floating" checked />
+      </label>
+      <label class="check-row">
+        <span>Per-video hover peek button</span>
+        <input type="checkbox" id="toggle-card-peek" checked />
+      </label>
+    </section>
+
+    <footer class="popup__footer">
+      <span id="stats-line">Ready on YouTube</span>
+      <kbd class="shortcut-badge" title="Keyboard shortcut to toggle">Alt + H</kbd>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

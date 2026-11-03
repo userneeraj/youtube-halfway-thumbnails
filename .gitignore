@@ -1,0 +1,12 @@
+# Browser profile created by launch_browser.py
+.browser-profile/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
